@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeatherByZip success",
+  "type": "object",
+  "properties": {
+    "zipCode": {
+      "type": "string",
+      "pattern": "^[0-9]{5}$",
+      "minLength": 5,
+      "maxLength": 5
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "temperature": {
+      "type": "integer",
+      "minimum": -150,
+      "maximum": 150
+    },
+    "conditions": {
+      "enum": [
+        "clear",
+        "cloudy",
+        "rain",
+        "snow",
+        "fog"
+      ]
+    },
+    "observedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4102444800
+    },
+    "source": {
+      "const": "synthetic-weather"
+    },
+    "unit": {
+      "const": "F"
+    }
+  },
+  "required": [
+    "zipCode",
+    "location",
+    "temperature",
+    "conditions",
+    "observedAt",
+    "source",
+    "unit"
+  ],
+  "additionalProperties": false
+}

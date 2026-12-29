@@ -1,0 +1,1423 @@
+{
+  "contract_sha256": "595b05e72d8d4866c27cbc635eac146ae4a9f69ae0b39013813e28c404bf11e6",
+  "feature_sha256": "f356a67e21cd8969c97e5ce8c015aef53dd64868808c24f75f0e55504b285551",
+  "weather_now": 1700000000,
+  "incoming_distinct_marker_header": "X-Independent-Caller",
+  "cases": [
+    {
+      "id": "fresh-leading-zero",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "fresh-boundary",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 150,
+          "conditions": "snow",
+          "observedAt": 1699999100,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 150,
+          "conditions": "snow",
+          "observedAt": 1699999100,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale-901",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1699999099,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "STALE_OBSERVATION"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "future",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000001,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "integer-valued-float",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 42.0,
+          "conditions": "snow",
+          "observedAt": 1700000000.0,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 42.0,
+          "conditions": "snow",
+          "observedAt": 1700000000.0,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "min-bounded-temp",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -150,
+          "conditions": "fog",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -150,
+          "conditions": "fog",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "ignore-extra-fields",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather",
+          "unit": "C",
+          "andOther": "not return"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "temp-too-low",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -151,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "temp-too-high",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 151,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "temp-string",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": "42",
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "temp-bool",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": true,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "temp-fraction",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 42.5,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-bool",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": false,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-negative",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": -1,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-out-of-bound",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 4102444801,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "location-whitespace",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "location-empty",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "condition-case",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "Clear",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-zip",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "01234",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-source",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "fake"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-field",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "malformed-json",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": "not{json",
+        "raw": true,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-root-type",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": [
+          {
+            "zipCode": "00123",
+            "location": "  Synthetic Town  ",
+            "temperature": -12,
+            "conditions": "snow",
+            "observedAt": 1700000000,
+            "source": "synthetic-weather"
+          }
+        ],
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "validation-before-stale",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": "42",
+          "conditions": "snow",
+          "observedAt": 1699999000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 502,
+        "body": {
+          "error": {
+            "code": "INVALID_PROVIDER_DATA"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-zip",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 404,
+        "body": "malformed irrelevant body",
+        "raw": true,
+        "headers": {}
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "UNKNOWN_ZIP"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-500",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 500,
+        "body": "secrets not propagated",
+        "raw": true,
+        "headers": {}
+      },
+      "expected": {
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "PROVIDER_UNAVAILABLE"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-204",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 204,
+        "body": "",
+        "raw": true,
+        "headers": {}
+      },
+      "expected": {
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "PROVIDER_UNAVAILABLE"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-redirect",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 302,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {
+          "Location": "/observations/00123"
+        }
+      },
+      "expected": {
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "PROVIDER_UNAVAILABLE"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-disconnect",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "disconnect",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "PROVIDER_UNAVAILABLE"
+          }
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "short",
+      "method": "GET",
+      "target": "/weather/0123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "long",
+      "method": "GET",
+      "target": "/weather/012345",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "ascii-letter",
+      "method": "GET",
+      "target": "/weather/01a23",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "empty-zip",
+      "method": "GET",
+      "target": "/weather/",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "extra-slash",
+      "method": "GET",
+      "target": "/weather/00123/",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "encoded-digit",
+      "method": "GET",
+      "target": "/weather/%300123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "query",
+      "method": "GET",
+      "target": "/weather/00123?q=1",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "empty-query",
+      "method": "GET",
+      "target": "/weather/00123?",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "encoded-unicode",
+      "method": "GET",
+      "target": "/weather/%EF%BC%900123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_ZIP"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "wrong-method",
+      "method": "POST",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 405,
+        "body": {
+          "error": {
+            "code": "METHOD_NOT_ALLOWED"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "method-before-validation",
+      "method": "POST",
+      "target": "/weather/invalid?q=x",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 405,
+        "body": {
+          "error": {
+            "code": "METHOD_NOT_ALLOWED"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "wrong-route",
+      "method": "GET",
+      "target": "/other/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "route-before-method",
+      "method": "POST",
+      "target": "/other/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": -12,
+          "conditions": "snow",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "id": "repeat-fresh-changed-observation",
+      "method": "GET",
+      "target": "/weather/00123",
+      "provider": {
+        "mode": "reply",
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 99,
+          "conditions": "clear",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather"
+        },
+        "raw": false,
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "zipCode": "00123",
+          "location": "  Synthetic Town  ",
+          "temperature": 99,
+          "conditions": "clear",
+          "observedAt": 1700000000,
+          "source": "synthetic-weather",
+          "unit": "F"
+        },
+        "calls": [
+          {
+            "method": "GET",
+            "target": "/observations/00123",
+            "body": "",
+            "marker": null
+          }
+        ]
+      }
+    }
+  ]
+}

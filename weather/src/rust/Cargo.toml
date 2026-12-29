@@ -1,0 +1,11 @@
+[package]
+name = "weather-by-zip"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Exact direct dependency versions. Cargo.lock pins the packages they need, with checksums.
+[dependencies]
+serde_json = "=1.0.157"
+tiny_http = "=0.12.0"
+ureq = { version = "=2.12.1", default-features = false }

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeatherByZip error",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_ZIP",
+            "NOT_FOUND",
+            "UNKNOWN_ZIP",
+            "METHOD_NOT_ALLOWED",
+            "INVALID_PROVIDER_DATA",
+            "PROVIDER_UNAVAILABLE",
+            "STALE_OBSERVATION"
+          ]
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "additionalProperties": false
+}

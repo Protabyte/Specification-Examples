@@ -1,0 +1,16 @@
+{
+  "scope": "Supplemental contract-derived invalid startup configurations, frozen before inspecting implementations; process must exit without listening.",
+  "cases": [
+    {"id":"port-missing","parameter":"WEATHER_PORT","value":null},
+    {"id":"port-zero","parameter":"WEATHER_PORT","value":"0"},
+    {"id":"port-out-of-range","parameter":"WEATHER_PORT","value":"65536"},
+    {"id":"port-nonnumeric","parameter":"WEATHER_PORT","value":"invalid"},
+    {"id":"provider-missing","parameter":"WEATHER_PROVIDER_URL","value":null},
+    {"id":"provider-https","parameter":"WEATHER_PROVIDER_URL","value":"https://127.0.0.1:12345"},
+    {"id":"provider-host","parameter":"WEATHER_PROVIDER_URL","value":"http://localhost:12345"},
+    {"id":"provider-path","parameter":"WEATHER_PROVIDER_URL","value":"http://127.0.0.1:12345/path"},
+    {"id":"clock-missing","parameter":"WEATHER_NOW","value":null},
+    {"id":"clock-negative","parameter":"WEATHER_NOW","value":"-1"},
+    {"id":"clock-fraction","parameter":"WEATHER_NOW","value":"1.5"}
+  ]
+}
