@@ -28,16 +28,16 @@ Two questions: how does a rule become something that can be checked, and what ma
 
 ## B. Which service may be chosen?
 
-Nobody has written a policy for this example. So the table answers one question only: what was recorded for these services?
+Nobody has written a policy for this example. So the table answers one question only: what was recorded for these services? All dates are UTC.
 
 | Service | Recorded 43-case result | By | How close to the files here |
 |---|---|---|---|
 | Python | 43 of 43 on macOS, 1 January 2027 | A session that didn't write it | The one-line description at the top differs |
-| Python | 43 of 43 on macOS, 28 December 2026 | Author | Same service file |
-| TypeScript | 43 of 43 on macOS, 28 December 2026 | Author | Same service file |
-| C# | 43 of 43 on macOS, twice, 28 December 2026 | Author of the correction | Same service file |
-| Go | 43 of 43 on macOS, 28 December 2026 | Author | Same service file |
-| Rust, older lock file | 43 of 43 on macOS, 28 December 2026 | Author | Same program, **other dependencies** |
+| Python | 43 of 43 on macOS, 29 December 2026 | Author | Same service file |
+| TypeScript | 43 of 43 on macOS, 29 December 2026 | Author | Same service file |
+| C# | 43 of 43 on macOS, twice, 29 December 2026 | Author of the correction | Same service file |
+| Go | 43 of 43 on macOS, 29 December 2026 | Author | Same service file |
+| Rust, older lock file | 43 of 43 on macOS, 29 December 2026 | Author | Same program, **other dependencies** |
 | **Rust, as published here** | **No run recorded with this lock file** | - | - |
 
 Python and TypeScript also passed 43 of 43 on Linux, run by the party that fixed the expected answers. Those copies differ only in the one-line description at the top.
@@ -61,5 +61,5 @@ A choice would then name the exact source and lock file, the policy, the evidenc
 - **C#, slow 404.** If the provider sends status 404 at once and then a slow body, the C# service can time out and answer `PROVIDER_UNAVAILABLE` instead of `UNKNOWN_ZIP`. This was found by reading. No case covers it, and it isn't corrected yet.
 - **Whole numbers.** The contract wants whole numbers from the provider. The services check them after conversion to floating point, so a fraction too small for that format can pass as whole. No case covers this.
 - **Provider requests.** The limits of what the made-up provider can see are on the [demonstration page](FIRST-DEMO.md#what-this-doesnt-show).
-- **Startup checks.** They show that a wrong setting ends the service with an error. They don't show that it never listened for a moment.
+- **Startup checks.** After each wrong setting, the service ended with a nonzero exit code within the waiting time. That shows neither why it ended nor whether it listened briefly.
 - **The scenario "Provider unavailable"** is broader than the rule. Some failures of the provider have other codes. The contract decides.

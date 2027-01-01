@@ -8,7 +8,7 @@ This is an experimental teaching example, not production code. It uses no live w
 
 ## Results
 
-The author ran the checks in this table on macOS (Apple silicon) on 28 December 2026. Every service faces the same cases and the same expected answers.
+The author ran the checks in this table on macOS (Apple silicon) on 29 December 2026 (UTC). Every service faces the same cases and the same expected answers.
 
 | Service | Runtime | HTTP cases | Startup checks | Slow provider |
 |---|---|---:|---:|---:|
@@ -54,7 +54,7 @@ python3 verification/verify.py --label go --output "$out/go.json" -- "$out/weath
 python3 verification/verify.py --label rust --output "$out/rust.json" -- "$out/rust/debug/weather-by-zip"
 ```
 
-`verification/verify_config.py` checks that a wrong setting ends the service with an error at startup. `verification/probe_timeout.py` checks a provider that answers too slowly. Both take `--output` and the same service command, without `--label`.
+`verification/verify_config.py` starts the service with one wrong setting at a time and checks that it ends with a nonzero exit code within the waiting time. It doesn't show why the service ended, or whether it listened briefly. `verification/probe_timeout.py` checks a provider that answers too slowly. Both take `--output` and the same service command, without `--label`.
 
 ## Limits
 

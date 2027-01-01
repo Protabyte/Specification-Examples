@@ -59,6 +59,7 @@ One run on 1 January 2027 (UTC), on macOS 26.5.2 with Python 3.14.8 on Apple sil
 - **Who:** an AI session that didn't write the service made the run. Another AI session, which didn't see the run, compared every saved answer with the expected answers and came to the same counts. Both work for the owner of this project. This is no outside certification.
 - **What exactly was run:** a private copy. Its service differs from the one here only in the one-line description at the top of the file. Its contract differs only in the introduction, and its expected answers only in the contract digest they name. The check program and the scenarios are identical. The files here were not run again.
 - **Time:** 23 minutes and 21 seconds from opening the page to the first result. That includes preparation and a written statement before the start. The four steps took about 1.4 seconds. Nobody has measured how long a new developer needs.
+- **Receipt:** the record of this run is kept privately. Its SHA-256 is `6929aeed280d800a4b21e13baeec63390ffe3a21599511844270aeca7f06fbca`.
 - A saved report names neither its date nor the source it belongs to. Keep your own note of both.
 
 ## What this doesn't show
