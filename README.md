@@ -2,11 +2,13 @@
 
 How do you know five services follow the same rule? Start with the [weather contract](weather/specification/CONTRACT.md) and its [scenarios](weather/specification/weather.feature). Python, TypeScript, C#, Go and Rust each have their own service. All of them use a synthetic provider. Check the freshness boundary and how many times the service contacts the provider.
 
+**New here? Start with the [first small demonstration](weather/FIRST-DEMO.md):** Python only, no packages, four steps. The [walkthrough](weather/WALKTHROUGH.md) then shows what a pass does and doesn't tell you.
+
 This is an experimental teaching example, not production code. It uses no live weather data.
 
 ## Results
 
-The author ran the original checks on macOS (Apple silicon) on 28 December 2026. A separate reviewer checked the recorded evidence without rerunning the five services. Every service faces the same cases and the same expected answers.
+The author ran the checks in this table on macOS (Apple silicon) on 28 December 2026. Every service faces the same cases and the same expected answers.
 
 | Service | Runtime | HTTP cases | Startup checks | Slow provider |
 |---|---|---:|---:|---:|
@@ -16,9 +18,11 @@ The author ran the original checks on macOS (Apple silicon) on 28 December 2026.
 | Go | Go 1.27.5 | 43 of 43 | 11 of 11 | 2 of 2 |
 | Rust (original lockfile) | Rust 1.101.0 | 43 of 43 | 11 of 11 | 2 of 2 |
 
-The Rust results above used `serde_json` 1.0.140. The published source uses 1.0.157 and builds offline with the updated dependencies cached. The earlier runtime counts do not establish results for the changed lockfile.
+**Runs by someone other than the author:** Python, 43 of 43 on macOS on 1 January 2027, together with a [planted mistake that was caught](weather/FIRST-DEMO.md#what-was-recorded). Python and TypeScript, 43 of 43 on Linux in December 2026. All used private copies. Their service files differ only in the one-line description at the top. Authors and reviewers of this example are AI sessions working for the same owner. None of this is an outside certification.
 
-**The cases found a real defect.** The first C# version passed 42 of 43. When the provider closed the connection without an answer, .NET's `HttpClient` repeated the request on its own, and the provider was called four times. The contract allows one call. The caller got the right error either way, so only the count of provider requests showed it. The case is `provider-disconnect`. The service now opens one connection for each request and makes no second attempt.
+**No run of Rust as published here is recorded.** The Rust results above used `serde_json` 1.0.140. The published source uses 1.0.157 and builds offline with the updated dependencies cached. The earlier runtime counts do not establish results for the changed lockfile.
+
+**The cases found a real defect.** The first C# version passed 42 of 43. When the provider closed the connection without an answer, .NET's `HttpClient` repeated the request on its own, and the provider was called four times. The contract allows one call. The caller got the right error either way, so only the count of provider requests showed it. The case is `provider-disconnect`. In that case the corrected service makes one request and no second attempt. Requests rejected during input validation, such as an invalid ZIP, do not call the provider. A separate gap in the C# service, a slow 404 answer, is [still open](weather/WALKTHROUGH.md#known-gaps).
 
 The [provider](weather/specification/provider.schema.json), [success](weather/specification/response.schema.json) and [error](weather/specification/error.schema.json) schemas define the payload shapes. The contract also specifies timing, request counts and ZIP matching.
 
@@ -50,10 +54,13 @@ python3 verification/verify.py --label go --output "$out/go.json" -- "$out/weath
 python3 verification/verify.py --label rust --output "$out/rust.json" -- "$out/rust/debug/weather-by-zip"
 ```
 
-`verification/verify_config.py` checks that a wrong setting stops the service at startup. `verification/probe_timeout.py` checks a provider that answers too slowly. Both take `--output` and the same service command, without `--label`.
+`verification/verify_config.py` checks that a wrong setting ends the service with an error at startup. `verification/probe_timeout.py` checks a provider that answers too slowly. Both take `--output` and the same service command, without `--label`.
 
 ## Limits
 
+- Known gaps are listed at the end of the [walkthrough](weather/WALKTHROUGH.md#known-gaps).
+- The made-up provider records GET and POST requests until the service has answered, a body only if the request states its length, and one marker header. Other methods, bodies sent in chunks, other forwarded headers and later requests would go unnoticed.
+- The example is designed to use only loopback. Nothing in it enforces that.
 - The Python program runs the cases. The feature file illustrates the rules and is not executed.
 - HEAD responses, malformed HTTP, load, live weather accuracy and production security are outside the example.
 - The TypeScript service runs with type stripping. A separate strict type check passed with TypeScript 5.9.3 and Node declarations 24.13.2.
